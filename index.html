@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wear It Anyway — Savage X Fenty Campaign Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0808;
+    --red: #C0392B;
+    --red-dark: #8B1A1A;
+    --nude: #f5ede6;
+    --nude-dark: #e8d5c8;
+    --cream: #faf6f3;
+    --white: #ffffff;
+    --muted: rgba(245,237,230,0.55);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--black);
+    color: var(--nude);
+    overflow-x: hidden;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--red);
+    z-index: 100;
+    transition: width 0.1s ease;
+    width: 0%;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+    background: rgba(10,8,8,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid rgba(245,237,230,0.08);
+  }
+
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--nude);
+    opacity: 0.6;
+    text-decoration: none;
+  }
+
+  .nav-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(245,237,230,0.2);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    border: none;
+    padding: 0;
+  }
+
+  .nav-dot.active {
+    background: var(--red);
+    transform: scale(1.4);
+  }
+
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .slide-inner.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .slide-num {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 3rem;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    opacity: 0.25;
+    font-weight: 500;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .headline {
+    font-family: var(--serif);
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+  }
+
+  .headline-md {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .subtext {
+    font-size: 16px;
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 620px;
+    color: var(--muted);
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--red);
+    margin: 1.5rem 0;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    font-weight: 500;
+    margin-bottom: 2rem;
+  }
+
+  /* SLIDE 1 — COVER */
+  #slide-1 {
+    background: var(--black);
+    align-items: center;
+    text-align: center;
+    border-bottom: 0.5px solid rgba(245,237,230,0.06);
+  }
+
+  #slide-1 .headline { color: #fff; font-size: clamp(60px, 12vw, 110px); }
+  #slide-1 .subtext { margin: 0 auto; text-align: center; font-style: italic; font-family: var(--serif); font-weight: 400; font-size: 17px; }
+  #slide-1 .divider { margin: 1.5rem auto; }
+
+  .byline {
+    margin-top: 3rem;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.3;
+  }
+
+  .corner-deco {
+    position: absolute;
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.2;
+  }
+
+  .corner-tl { top: 6rem; left: 3rem; }
+  .corner-tr { top: 6rem; right: 3rem; text-align: right; }
+
+  /* SLIDE 2 — DARK */
+  #slide-2 { background: #111010; border-bottom: 0.5px solid rgba(245,237,230,0.06); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(245,237,230,0.1);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(245,237,230,0.5);
+    font-weight: 300;
+  }
+
+  /* SLIDE 3 — NUDE */
+  #slide-3 {
+    background: var(--nude);
+    color: #1a0e0e;
+    border-bottom: 0.5px solid rgba(26,14,14,0.1);
+  }
+
+  #slide-3 .eyebrow { color: var(--red-dark); }
+  #slide-3 .subtext { color: rgba(26,14,14,0.65); }
+  #slide-3 .divider { background: var(--red-dark); }
+  #slide-3 .slide-num { color: #1a0e0e; }
+
+  .concept-card {
+    background: #fff;
+    border: 0.5px solid rgba(26,14,14,0.1);
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+  }
+
+  .concept-card-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .concept-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #2a1a15;
+    font-weight: 300;
+  }
+
+  /* SLIDE 4 — CALENDAR */
+  #slide-4 { background: #0f0d0d; border-bottom: 0.5px solid rgba(245,237,230,0.06); }
+
+  .cal-wrap { overflow-x: auto; margin-top: 1.5rem; }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: 72px repeat(5, 1fr);
+    gap: 5px;
+    min-width: 620px;
+  }
+
+  .cal-head {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    padding: 6px 2px;
+    font-weight: 500;
+  }
+
+  .cal-platform {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,237,230,0.45);
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    padding: 2px;
+  }
+
+  .cal-cell {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(245,237,230,0.08);
+    border-radius: 6px;
+    padding: 8px 7px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: rgba(245,237,230,0.65);
+    min-height: 64px;
+  }
+
+  .cal-cell.hot {
+    background: rgba(192,57,43,0.14);
+    border-color: rgba(192,57,43,0.3);
+    color: rgba(245,237,230,0.8);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1.25rem;
+  }
+
+  .pill {
+    display: inline-block;
+    background: rgba(192,57,43,0.12);
+    border: 0.5px solid rgba(192,57,43,0.3);
+    color: rgba(240,184,168,0.85);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 400;
+  }
+
+  /* SLIDE 5 — CAPTIONS */
+  #slide-5 {
+    background: var(--cream);
+    color: #1a0e0e;
+    border-bottom: 0.5px solid rgba(26,14,14,0.08);
+  }
+
+  #slide-5 .eyebrow { color: var(--red); }
+  #slide-5 .headline-md { color: #1a0e0e; }
+  #slide-5 .divider { background: var(--red); }
+  #slide-5 .slide-num { color: #1a0e0e; }
+
+  .caption-card {
+    background: #fff;
+    border: 0.5px solid rgba(26,14,14,0.1);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .caption-platform {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .caption-text {
+    font-size: 14px;
+    line-height: 1.72;
+    color: #2a1a15;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .caption-hashtag {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red);
+    font-style: normal;
+  }
+
+  /* SLIDE 6 — CM */
+  #slide-6 { background: #111010; border-bottom: 0.5px solid rgba(245,237,230,0.06); }
+
+  .cm-thread { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+  .cm-row { display: flex; gap: 10px; align-items: flex-start; }
+  .cm-row.brand { flex-direction: row-reverse; }
+
+  .cm-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 500;
+    flex-shrink: 0;
+    letter-spacing: 0.04em;
+  }
+
+  .cm-avatar.user { background: #3a2a22; color: rgba(245,237,230,0.6); }
+  .cm-avatar.brand-av { background: #1a0808; color: var(--red); border: 0.5px solid rgba(192,57,43,0.4); font-size: 9px; }
+
+  .cm-content { max-width: 440px; }
+
+  .cm-name {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .cm-row.brand .cm-name { text-align: right; color: rgba(192,57,43,0.8); opacity: 1; }
+
+  .cm-bubble {
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(245,237,230,0.1);
+    border-radius: 10px;
+    border-top-left-radius: 2px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(245,237,230,0.8);
+  }
+
+  .cm-bubble.brand-bubble {
+    background: rgba(192,57,43,0.15);
+    border-color: rgba(192,57,43,0.3);
+    border-radius: 10px;
+    border-top-right-radius: 2px;
+  }
+
+  /* SLIDE 7 — KPIS */
+  #slide-7 { background: var(--red-dark); }
+  #slide-7 .eyebrow { color: rgba(255,220,220,0.7); }
+  #slide-7 .headline-md { color: #fff; }
+  #slide-7 .divider { background: rgba(255,255,255,0.25); }
+  #slide-7 .slide-num { color: rgba(255,220,220,0.35); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .kpi-card {
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .kpi-val {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: #fdddd0;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    color: rgba(255,220,210,0.6);
+    line-height: 1.45;
+  }
+
+  #slide-7 .pill {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.15);
+    color: rgba(255,220,210,0.7);
+  }
+
+  .closing {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(255,220,210,0.35);
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    .slide { padding: 6rem 1.5rem 3rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-dots { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav>
+  <a class="nav-brand" href="#slide-1">Wear It Anyway</a>
+  <div class="nav-dots" id="nav-dots">
+    <button class="nav-dot active" data-slide="1" aria-label="Slide 1"></button>
+    <button class="nav-dot" data-slide="2" aria-label="Slide 2"></button>
+    <button class="nav-dot" data-slide="3" aria-label="Slide 3"></button>
+    <button class="nav-dot" data-slide="4" aria-label="Slide 4"></button>
+    <button class="nav-dot" data-slide="5" aria-label="Slide 5"></button>
+    <button class="nav-dot" data-slide="6" aria-label="Slide 6"></button>
+    <button class="nav-dot" data-slide="7" aria-label="Slide 7"></button>
+  </div>
+</nav>
+
+<!-- SLIDE 1 -->
+<section class="slide" id="slide-1">
+  <div class="corner-deco corner-tl">Savage X Fenty</div>
+  <div class="corner-deco corner-tr">2025 Campaign Concept</div>
+  <div class="slide-inner">
+    <div class="tag">Social Media Campaign Concept</div>
+    <div class="headline">Wear It<br>Anyway.</div>
+    <div class="divider"></div>
+    <p class="subtext">For the bad days. The bloated days. The crying-for-no-reason days. Especially those.</p>
+    <div class="byline">Concept by Eunice Pak &nbsp;&middot;&nbsp; #WearItAnyway</div>
+  </div>
+  <div class="slide-num">01 / 07</div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide" id="slide-2">
+  <div class="slide-inner">
+    <div class="eyebrow">The Insight</div>
+    <div class="headline-md">Most people are waiting<br>to feel good enough.</div>
+    <div class="divider"></div>
+    <p class="subtext">There's a version of us saving the good lingerie. Waiting for a special occasion, the right body, the right mood. Savage X Fenty exists to end that wait — not with affirmations, but with attitude. You can feel like sh*t and still be sexy. In fact, that's the most Savage thing you can do.</p>
+    <div class="two-col">
+      <div class="stat-card">
+        <div class="stat-num">67%</div>
+        <div class="stat-label">of women say they "save" their favorite pieces for occasions that rarely come</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">#uglyday</div>
+        <div class="stat-label">content on TikTok averages 3x higher engagement than aspirational "glow up" content</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">02 / 07</div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide" id="slide-3">
+  <div class="slide-inner">
+    <div class="eyebrow">Campaign Concept</div>
+    <div class="headline-md">The shitty days deserve<br>to look good too.</div>
+    <div class="divider"></div>
+    <p class="subtext">A campaign that meets people exactly where they are — not when they've arrived. Raw, real, confident. The lingerie isn't a reward for feeling good. It's what you put on anyway. The tone is a best friend handing you your cutest set and saying: <em>put it on, trust me.</em></p>
+    <div class="two-col">
+      <div class="concept-card">
+        <div class="concept-card-label">Tone</div>
+        <p>Defiant. Warm. Funny. Never preachy. Not "love yourself" — more like "you were never the problem."</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-label">Platform angle</div>
+        <p>TikTok-first, raw video aesthetic. IG for editorial reach. Pinterest for evergreen discovery. UGC-driven throughout.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">03 / 07</div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide" id="slide-4">
+  <div class="slide-inner">
+    <div class="eyebrow">Content Calendar</div>
+    <div class="headline-md">Week one launch cadence.</div>
+    <div class="divider"></div>
+    <div class="cal-wrap">
+      <div class="cal-grid">
+        <div class="cal-head"></div>
+        <div class="cal-head">Mon</div>
+        <div class="cal-head">Tue</div>
+        <div class="cal-head">Wed</div>
+        <div class="cal-head">Thu</div>
+        <div class="cal-head">Fri</div>
+
+        <div class="cal-platform">TT</div>
+        <div class="cal-cell hot">Campaign launch: "The reasons I almost didn't" hero video</div>
+        <div class="cal-cell">Real-time comment push — respond to every #WearItAnyway share</div>
+        <div class="cal-cell hot">UGC repost: first community moment</div>
+        <div class="cal-cell">BTS: shoot day chaos, real talk</div>
+        <div class="cal-cell hot">Trend stitch: react to a viral ugly day video in Savage's voice</div>
+
+        <div class="cal-platform">IG</div>
+        <div class="cal-cell">Feed: editorial image. Caption: the manifesto.</div>
+        <div class="cal-cell hot">Stories: poll — "what's your reason for almost not wearing it?"</div>
+        <div class="cal-cell">Reel: quick-cut bad day fits montage</div>
+        <div class="cal-cell hot">Stories: UGC reshares + DM responses</div>
+        <div class="cal-cell">Carousel: 5 moods, 5 sets, zero occasions needed</div>
+
+        <div class="cal-platform">PT</div>
+        <div class="cal-cell hot">Pin: "What to wear when you feel like nothing" — SEO title</div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell">Video pin: styling a full mood in Savage pieces</div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell hot">Pin: campaign lookbook board live — "Wear It Anyway" board</div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill">Schedule via Later</span>
+      <span class="pill">Flag trending sounds Mon / Wed / Fri</span>
+      <span class="pill">Monitor #WearItAnyway daily</span>
+      <span class="pill">UGC tracked in shared Notion doc</span>
+    </div>
+  </div>
+  <div class="slide-num">04 / 07</div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide" id="slide-5">
+  <div class="slide-inner">
+    <div class="eyebrow">Caption Bank</div>
+    <div class="headline-md">Written in Savage's voice.</div>
+    <div class="divider"></div>
+    <div class="caption-card">
+      <div class="caption-platform">TikTok — Launch Video</div>
+      <div class="caption-text">"didn't shower. didn't sleep. cried in the car. put on the set anyway. some days that's the move.
+        <span class="caption-hashtag">#WearItAnyway #SavageXFenty</span>
+      </div>
+    </div>
+    <div class="caption-card">
+      <div class="caption-platform">Instagram Feed — Campaign Launch</div>
+      <div class="caption-text">"You don't need a reason, a moment, or a better body. You need Tuesday and the audacity. The Wear It Anyway edit — for every version of you, especially the one that's having a day.
+        <span class="caption-hashtag">#WearItAnyway</span>
+      </div>
+    </div>
+    <div class="caption-card">
+      <div class="caption-platform">Pinterest — Evergreen Discovery Pin</div>
+      <div class="caption-text">"What to wear when you feel like absolutely nothing — and want to feel like everything anyway. Shop the Savage X Fenty Wear It Anyway edit: sets that don't wait for a good day.
+        <span class="caption-hashtag">#SavageXFenty #LingerieStyle #WearItAnyway</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">05 / 07</div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide" id="slide-6">
+  <div class="slide-inner">
+    <div class="eyebrow">Community Management Script</div>
+    <div class="headline-md">How Savage shows up<br>in the comments.</div>
+    <div class="divider"></div>
+    <div class="cm-thread">
+      <div class="cm-row">
+        <div class="cm-avatar user">@u</div>
+        <div class="cm-content">
+          <div class="cm-name">@user_kira</div>
+          <div class="cm-bubble">I needed this today. been feeling so bad about my body lately</div>
+        </div>
+      </div>
+      <div class="cm-row brand">
+        <div class="cm-avatar brand-av">SX</div>
+        <div class="cm-content">
+          <div class="cm-name">@savagexfenty</div>
+          <div class="cm-bubble brand-bubble">put it on anyway babe. especially today.</div>
+        </div>
+      </div>
+      <div class="cm-row">
+        <div class="cm-avatar user">@u</div>
+        <div class="cm-content">
+          <div class="cm-name">@therealashleyb</div>
+          <div class="cm-bubble">ok but who's wearing lingerie on a BAD day lmaooo</div>
+        </div>
+      </div>
+      <div class="cm-row brand">
+        <div class="cm-avatar brand-av">SX</div>
+        <div class="cm-content">
+          <div class="cm-name">@savagexfenty</div>
+          <div class="cm-bubble brand-bubble">you. you are. that's the whole assignment.</div>
+        </div>
+      </div>
+      <div class="cm-row">
+        <div class="cm-avatar user">@u</div>
+        <div class="cm-content">
+          <div class="cm-name">@moodymarcela</div>
+          <div class="cm-bubble">i wore my set to cry in today and honestly? elevated experience</div>
+        </div>
+      </div>
+      <div class="cm-row brand">
+        <div class="cm-avatar brand-av">SX</div>
+        <div class="cm-content">
+          <div class="cm-name">@savagexfenty</div>
+          <div class="cm-bubble brand-bubble">crying in style is still style. #WearItAnyway</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">06 / 07</div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide" id="slide-7">
+  <div class="slide-inner">
+    <div class="eyebrow">Success Metrics</div>
+    <div class="headline-md">How we know<br>it worked.</div>
+    <div class="divider"></div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">5M+</div>
+        <div class="kpi-label">Target impressions, week one</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">8%+</div>
+        <div class="kpi-label">TikTok engagement rate on hero video</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">UGC</div>
+        <div class="kpi-label">#WearItAnyway posts tracked daily</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">+15%</div>
+        <div class="kpi-label">Pinterest monthly views via campaign pins</div>
+      </div>
+    </div>
+    <div class="pills" style="margin-top: 1.5rem;">
+      <span class="pill">Sentiment tracking via comments</span>
+      <span class="pill">UGC volume week over week</span>
+      <span class="pill">Story reply rate</span>
+      <span class="pill">Pinterest click-through to product</span>
+      <span class="pill">Saves + shares as signals</span>
+    </div>
+    <div class="closing">"The bad days needed a campaign. Here it is."</div>
+  </div>
+  <div class="slide-num">07 / 07</div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const inners = document.querySelectorAll('.slide-inner');
+  const dots = document.querySelectorAll('.nav-dot');
+  const progress = document.getElementById('progress');
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progress.style.width = pct + '%';
+  }
+
+  function updateDots() {
+    let current = 0;
+    slides.forEach((slide, i) => {
+      const rect = slide.getBoundingClientRect();
+      if (rect.top <= window.innerHeight / 2) current = i;
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  inners.forEach(el => observer.observe(el));
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const n = dot.dataset.slide;
+      document.getElementById('slide-' + n).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  window.addEventListener('scroll', () => { updateProgress(); updateDots(); }, { passive: true });
+  updateProgress();
+</script>
+</body>
+</html>
